@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواعيدي — حجز مواعيد العيادة أو الصالون</title>
+<meta name="description" content="دفتر مواعيد للعيادة والصالون: حجز، منع تزاحم، تذكير واتساب، وصل موعد، وتقرير يومي. شغال من غير نت.">
+<meta name="theme-color" content="#0d6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواعيدي">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:#eef4f1;color:#0f1f1a;font-size:17px;line-height:1.5;padding-bottom:86px;overscroll-behavior-y:contain}
+header.top{position:sticky;top:0;z-index:20;background:#0d6b4f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+header.top h1{font-size:19px;margin:0;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .sub{font-size:12px;opacity:.9;font-weight:500;display:block;margin-top:2px}
+.iconbtn{background:rgba(255,255,255,.16);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:19px;display:flex;align-items:center;justify-content:center}
+main{padding:12px 12px 8px;max-width:640px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,31,26,.08)}
+h2{font-size:17px;margin:0 0 10px;font-weight:800}
+h3{font-size:15px;margin:0 0 6px;font-weight:700}
+.muted{color:#5b6b64;font-size:14px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.big{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.green{color:#0d6b4f}.red{color:#c0392b}.amber{color:#a9720b}
+button{font-family:inherit}
+.btn{border:0;border-radius:14px;background:#0d6b4f;color:#fff;font-size:17px;font-weight:700;padding:14px 18px;min-height:52px;width:100%;display:block}
+.btn:active{transform:scale(.985);filter:brightness(.95)}
+.btn.sec{background:#e2efe9;color:#0d6b4f}
+.btn.acc{background:#e8730c}
+.btn.warn{background:#c0392b}
+.btn.ghost{background:#fff;color:#0d6b4f;border:2px solid #cfe0d8}
+.btn.sm{min-height:42px;padding:8px 12px;font-size:15px;width:auto;border-radius:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border-radius:14px;padding:11px 8px;text-align:center;box-shadow:0 1px 3px rgba(15,31,26,.07)}
+.stat b{display:block;font-size:21px;font-weight:800;line-height:1.2}
+.stat span{font-size:12.5px;color:#5b6b64}
+.appt{background:#fff;border-radius:14px;padding:11px 13px;margin-bottom:9px;box-shadow:0 1px 3px rgba(15,31,26,.07);display:flex;gap:11px;align-items:flex-start}
+.appt .tm{font-weight:800;font-size:15px;color:#0d6b4f;min-width:62px;line-height:1.35}
+.appt .nm{font-weight:800;font-size:16px}
+.appt.done{opacity:.72}
+.appt.noshow{background:#fdf2f0}
+.pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap;display:inline-block}
+.pill.booked{background:#e2efe9;color:#0d6b4f}
+.pill.done{background:#e6ebf1;color:#5b6b64}
+.pill.noshow{background:#fbe4e1;color:#c0392b}
+.pill.canceled{background:#eee;color:#777}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 10px}
+.chip{background:#fff;border:1.5px solid #d5e3dc;color:#3b4b44;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip.on{background:#0d6b4f;border-color:#0d6b4f;color:#fff}
+.chip.off{opacity:.35;text-decoration:line-through}
+.search{width:100%;border:1.5px solid #d5e3dc;border-radius:13px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;margin-bottom:10px}
+input,select,textarea{font-family:inherit}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px;color:#3b4b44}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid #d5e3dc;border-radius:12px;padding:13px 12px;font-size:17px;background:#fff;color:#0f1f1a}
+.field input:focus,.field textarea:focus{outline:2px solid #0d6b4f;border-color:#0d6b4f}
+.field .hint{font-size:12.5px;color:#7b8a83;margin-top:4px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;display:flex;border-top:1px solid #dde8e3;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(15,31,26,.06)}
+nav.tabs button{flex:1;background:none;border:0;padding:9px 2px 10px;font-size:11px;color:#7b8a83;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .ic{font-size:20px;line-height:1}
+nav.tabs button.on{color:#0d6b4f}
+#sheetWrap{position:fixed;inset:0;z-index:60;display:none}
+#sheetWrap.on{display:block}
+#sheetWrap .bd{position:absolute;inset:0;background:rgba(9,20,16,.5)}
+#sheetWrap .sh{position:absolute;left:0;right:0;bottom:0;background:#f5f9f7;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;padding:8px 14px calc(18px + env(safe-area-inset-bottom));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sh .bar{width:44px;height:5px;border-radius:5px;background:#cddbd4;margin:4px auto 12px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#0f1f1a;color:#fff;padding:11px 18px;border-radius:24px;font-size:14.5px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88%;text-align:center}
+#toast.on{opacity:.96}
+.lock{background:#fff8ec;border:1.5px dashed #e8a33d;border-radius:14px;padding:12px 13px;font-size:14.5px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef4f1;font-size:15px}
+.kv:last-child{border:0}
+.kv span:first-child{color:#5b6b64}
+.kv b{font-weight:800}
+table.rep{width:100%;border-collapse:collapse;font-size:14.5px}
+table.rep th,table.rep td{padding:8px 6px;text-align:right;border-bottom:1px solid #eef4f1}
+table.rep th{color:#5b6b64;font-size:13px;font-weight:700}
+.prog{height:9px;background:#e2efe9;border-radius:9px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:#0d6b4f}
+#printArea{display:none}
+@media print{body>*{display:none!important}body>#printArea{display:block!important;padding:10px;font-size:14px}@page{margin:12mm}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="grow"><h1 id="shopName">مواعيدي</h1><span class="sub" id="topSub"></span></div>
+  <button class="iconbtn" onclick="openInstall()" aria-label="تثبيت">⬇️</button>
+  <button class="iconbtn" onclick="setTab('settings')" aria-label="الإعدادات">⚙️</button>
+</header>
+<main id="view"></main>
+<nav class="tabs">
+  <button data-t="home" onclick="setTab('home')" class="on"><span class="ic">🏠</span>النهاردة</button>
+  <button data-t="list" onclick="setTab('list')"><span class="ic">📅</span>المواعيد</button>
+  <button data-t="services" onclick="setTab('services')"><span class="ic">✂️</span>الخدمات</button>
+  <button data-t="report" onclick="setTab('report')"><span class="ic">📊</span>التقرير</button>
+  <button data-t="settings" onclick="setTab('settings')"><span class="ic">⚙️</span>الإعدادات</button>
+</nav>
+<div id="sheetWrap" onclick="if(event.target.id==='sheetWrap'||event.target.className==='bd')closeSheet()">
+  <div class="bd"></div>
+  <div class="sh" id="sheetBody"></div>
+</div>
+<div id="toast"></div>
+<div id="printArea"></div>
+<script>
+/* ================== الأساسيات ================== */
+var K='mawaidi_v1';
+var FREE_APPT=15;
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DAYS=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+var ST={booked:'محجوز',done:'خلص',noshow:'ماجاش',canceled:'ملغي'};
+
+function blank(){ return {shop:'',phone:'',services:[],appts:[],hours:{open:'10:00',close:'22:00',slot:30},lic:{on:false,code:''}} }
+function load(){
+  try{ var d=JSON.parse(localStorage.getItem(K)||'null'); if(d&&d.appts){ if(!d.lic) d.lic={on:false,code:''}; if(!d.services) d.services=[]; if(!d.hours) d.hours={open:'10:00',close:'22:00',slot:30}; return d } }catch(e){}
+  return blank();
+}
+var db=load();
+function save(){ try{ localStorage.setItem(K,JSON.stringify(db)) }catch(e){ toast('مش قادر يحفظ — مساحة الموبايل مليانة') } }
+function uid(){ return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6) }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
+function num(v){
+  var s=String(v==null?'':v).replace(/[٠-٩]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d) }).replace(/[^\d.\-]/g,'');
+  var n=parseFloat(s); return isNaN(n)?0:n;
+}
+function money(n){ return Math.round(num(n)).toLocaleString('en-US')+' ج.م' }
+function sh(n){ return Math.round(num(n)).toLocaleString('en-US') }
+function startOfDay(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime() }
+function dayRange(ts){ var s=startOfDay(ts); return [s,s+86399999] }
+function monthRange(ts){ var d=new Date(ts||Date.now()); return [new Date(d.getFullYear(),d.getMonth(),1).getTime(), new Date(d.getFullYear(),d.getMonth()+1,1).getTime()-1] }
+function inR(ts,r){ return ts>=r[0]&&ts<=r[1] }
+function fmtDate(ts){ if(!ts) return '—'; var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()] }
+function fmtDay(ts){ if(!ts) return '—'; var d=new Date(ts); return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()] }
+function hhmm(ts){ var d=new Date(ts), h=d.getHours(), m=d.getMinutes(); var ap=h<12?'ص':'م', hh=h%12; if(hh===0) hh=12; return hh+':'+String(m).padStart(2,'0')+' '+ap }
+function fmtDT(ts){ return fmtDate(ts)+' · '+hhmm(ts) }
+function dateInputVal(ts){ if(!ts) return ''; var d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
+function parseDateInput(v){ var p=String(v||'').split('-'); if(p.length!==3) return 0; var d=new Date(+p[0],+p[1]-1,+p[2],0,0,0,0); return isNaN(d.getTime())?0:d.getTime() }
+function minOfDay(str){ var p=String(str||'0:0').split(':'); return (+p[0]||0)*60+(+p[1]||0) }
+function full(){ return !!(db.lic&&db.lic.on) }
+function svc(id){ for(var i=0;i<db.services.length;i++){ if(db.services[i].id===id) return db.services[i] } return null }
+function find(id){ for(var i=0;i<db.appts.length;i++){ if(db.appts[i].id===id) return db.appts[i] } return null }
+function apptIn(r){ return db.appts.filter(function(a){ return inR(a.start,r) && a.status!=='canceled' }) }
+function monthCount(){ return apptIn(monthRange()).length }
+function dur(a){ return num(a.dur)||db.hours.slot||30 }
+function endOf(a){ return a.start + dur(a)*60000 }
+function priceOf(a){ if(num(a.price)>0) return num(a.price); var s=svc(a.serviceId); return s?num(s.price):0 }
+function paidOf(a){ return num(a.paid) }
+function restOf(a){ return Math.max(0,priceOf(a)-paidOf(a)) }
+function toast(m){ if(window.__silent) return; var t=document.getElementById('toast'); t.textContent=m; t.className='on'; clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.className='' },2200) }
+function sheet(html){ document.getElementById('sheetBody').innerHTML='<div class="bar"></div>'+html; document.getElementById('sheetWrap').className='on' }
+function closeSheet(){ document.getElementById('sheetWrap').className='' }
+function sortAppts(list){ return list.slice().sort(function(a,b){ return a.start-b.start }) }
+
+/* ================== كود التفعيل ================== */
+var SECRET='WARSHA-EG-2026-4b81d2af';
+function sha256Bytes(bytes){
+  var Kc=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var l=bytes.length, padTo=Math.ceil((l+9)/64)*64, m=new Uint8Array(padTo); m.set(bytes); m[l]=0x80;
+  var bitLen=l*8, hi=Math.floor(bitLen/4294967296), lo=bitLen>>>0;
+  m[padTo-8]=(hi>>>24)&255;m[padTo-7]=(hi>>>16)&255;m[padTo-6]=(hi>>>8)&255;m[padTo-5]=hi&255;
+  m[padTo-4]=(lo>>>24)&255;m[padTo-3]=(lo>>>16)&255;m[padTo-2]=(lo>>>8)&255;m[padTo-1]=lo&255;
+  var w=new Array(64),i,off;
+  for(off=0;off<padTo;off+=64){
+    for(i=0;i<16;i++) w[i]=((m[off+i*4]<<24)|(m[off+i*4+1]<<16)|(m[off+i*4+2]<<8)|m[off+i*4+3])|0;
+    for(i=16;i<64;i++){
+      var s0=(rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3));
+      var s1=(rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10));
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      var S1=rotr(e,6)^rotr(e,11)^rotr(e,25), ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+Kc[i]+w[i])|0;
+      var S0=rotr(a,2)^rotr(a,13)^rotr(a,22), mj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  var out=new Uint8Array(32);
+  for(i=0;i<8;i++){ out[i*4]=(H[i]>>>24)&255;out[i*4+1]=(H[i]>>>16)&255;out[i*4+2]=(H[i]>>>8)&255;out[i*4+3]=H[i]&255 }
+  return out;
+}
+function rotr(x,n){ return (x>>>n)|(x<<(32-n)) }
+function utf8(str){ var out=[],i,c; for(i=0;i<str.length;i++){ c=str.charCodeAt(i); if(c<128) out.push(c); else if(c<2048){ out.push(192|(c>>6),128|(c&63)) } else { out.push(224|(c>>12),128|((c>>6)&63),128|(c&63)) } } return new Uint8Array(out) }
+function hmacSha256(keyStr,msgStr){
+  var key=utf8(keyStr), msg=utf8(msgStr);
+  if(key.length>64) key=sha256Bytes(key);
+  var ip=new Uint8Array(64), op=new Uint8Array(64), i;
+  for(i=0;i<64;i++){ var k=i<key.length?key[i]:0; ip[i]=k^0x36; op[i]=k^0x5c }
+  var inner=new Uint8Array(64+msg.length); inner.set(ip); inner.set(msg,64);
+  var ih=sha256Bytes(inner), outer=new Uint8Array(64+32); outer.set(op); outer.set(ih,64);
+  return sha256Bytes(outer);
+}
+function codeFor(i){ var h=hmacSha256(SECRET,'mawaidi-full-'+i), s=''; for(var k=0;k<12;k++) s+=String(h[k]%10); return s }
+function digitsOnly(s){
+  var map={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+  return String(s||'').replace(/[٠-٩۰-۹]/g,function(d){ return map[d]||'' }).replace(/[^0-9]/g,'');
+}
+function prettyCode(c){ return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12) }
+function checkCode(input){
+  var c=digitsOnly(input);
+  if(c.length!==12) return false;
+  for(var i=1;i<=800;i++){ if(codeFor(i)===c) return true }
+  return false;
+}
+
+/* ================== المواعيد والحجز ================== */
+function slotsFor(dayTs){
+  var o=minOfDay(db.hours.open), c=minOfDay(db.hours.close), step=num(db.hours.slot)||30, out=[];
+  if(c<=o) c=o+step;
+  for(var m=o;m<=c-step;m+=step) out.push(m);
+  return out;
+}
+function busyAt(start,d){
+  for(var i=0;i<db.appts.length;i++){
+    var a=db.appts[i];
+    if(a.status==='canceled') continue;
+    if(start < endOf(a) && (start+d*60000) > a.start) return a;
+  }
+  return null;
+}
+function freeSlots(dayTs,d){
+  var base=startOfDay(dayTs), d2=d||num(db.hours.slot)||30;
+  return slotsFor(dayTs).filter(function(m){ return !busyAt(base+m*60000,d2) });
+}
+function apptsOn(dayTs){ return sortAppts(apptIn(dayRange(dayTs))) }
+function nextAppt(){
+  var now=Date.now(), list=db.appts.filter(function(a){ return a.status==='booked' && a.start>=now });
+  return sortAppts(list)[0]||null;
+}
+function statusPill(a){ return '<span class="pill '+a.status+'">'+ST[a.status]+'</span>' }
+function svcName(a){ var s=svc(a.serviceId); return s?s.name:(a.serviceName||'خدمة') }
+
+var tab='home', listDay=0, listFilter='all', listSearch='';
+var view=document.getElementById('view');
+function setTab(t){ tab=t; var bs=document.querySelectorAll('nav.tabs button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-t')===t); render(); window.scrollTo(0,0) }
+function render(){
+  document.getElementById('shopName').textContent=db.shop||'مواعيدي';
+  var t=apptsOn(Date.now());
+  var left=t.filter(function(a){ return a.status==='booked' }).length;
+  document.getElementById('topSub').textContent=(left?left+' موعد لسه جاي النهاردة':'مفيش مواعيد جاية النهاردة')+' · '+t.length+' موعد';
+  if(tab==='home') view.innerHTML=vHome();
+  else if(tab==='list') view.innerHTML=vList();
+  else if(tab==='services') view.innerHTML=vServices();
+  else if(tab==='report') view.innerHTML=vReport();
+  else view.innerHTML=vSettings();
+}
+
+function apptCard(a){
+  return '<div class="appt '+a.status+'" onclick="openAppt(\''+a.id+'\')">'
+    +'<div class="tm">'+hhmm(a.start)+'</div>'
+    +'<div class="grow"><div class="nm">'+esc(a.cust)+'</div>'
+    +'<div class="muted">'+esc(svcName(a))+' · '+dur(a)+' دقيقة · '+money(priceOf(a))+'</div>'
+    +(a.note?'<div class="muted" style="font-size:13px">'+esc(a.note)+'</div>':'')
+    +'</div>'+statusPill(a)+'</div>';
+}
+function vHome(){
+  var today=apptsOn(Date.now()), now=Date.now();
+  var next=nextAppt();
+  var doneToday=today.filter(function(a){ return a.status==='done' }).length;
+  var moneyToday=today.reduce(function(s,a){ return a.status==='canceled'?s:s+priceOf(a) },0);
+  var html='<div class="grid3" style="margin-bottom:12px">'
+    +'<div class="stat"><b>'+today.length+'</b><span>مواعيد النهاردة</span></div>'
+    +'<div class="stat"><b>'+doneToday+'</b><span>خلصوا</span></div>'
+    +'<div class="stat"><b>'+sh(moneyToday)+'</b><span>قيمة اليوم</span></div>'
+    +'</div>';
+  if(next){
+    html+='<div class="card" style="border:2px solid #0d6b4f">'
+      +'<div class="row between"><h2 style="margin:0">الموعد الجاي</h2><span class="pill booked">'+hhmm(next.start)+'</span></div>'
+      +'<div style="font-size:20px;font-weight:800;margin:6px 0">'+esc(next.cust)+'</div>'
+      +'<div class="muted">'+esc(svcName(next))+' · '+(startOfDay(next.start)===startOfDay(now)?'النهاردة':fmtDay(next.start))+'</div>'
+      +'<div class="grid2" style="margin-top:12px">'
+      +'<button class="btn sec sm" style="width:100%" onclick="msgSheet(\''+next.id+'\',\'remind\')">تذكير واتساب</button>'
+      +'<button class="btn sec sm" style="width:100%" onclick="openAppt(\''+next.id+'\')">فتح الموعد</button>'
+      +'</div></div>';
+  }
+  html+='<button class="btn" style="margin-bottom:12px" onclick="openApptForm()">➕ موعد جديد</button>';
+  html+='<h2>مواعيد النهاردة</h2>';
+  if(!today.length){
+    html+='<div class="card"><div class="muted">مفيش مواعيد النهاردة. دوس «موعد جديد» وأول حجز هيتسجل في ثانية.</div></div>';
+  } else {
+    html+=today.map(apptCard).join('');
+  }
+  var tmr=apptsOn(Date.now()+86400000);
+  if(tmr.length){
+    html+='<h2 style="margin-top:14px">بكرة ('+tmr.length+')</h2>'+tmr.slice(0,4).map(apptCard).join('');
+  }
+  return html;
+}
+
+function vList(){
+  var day=startOfDay(Date.now())+listDay*86400000;
+  var list=apptsOn(day);
+  if(listFilter!=='all') list=list.filter(function(a){ return a.status===listFilter });
+  if(listSearch){
+    var q=listSearch.toLowerCase();
+    list=list.filter(function(a){ return (a.cust||'').toLowerCase().indexOf(q)>=0 || String(a.phone||'').indexOf(q)>=0 });
+  }
+  var html='<div class="row between" style="margin-bottom:10px">'
+    +'<button class="btn sec sm" onclick="shiftDay(-1)">◀ اليوم اللي قبله</button>'
+    +'<b style="font-size:15px">'+(listDay===0?'النهاردة':fmtDay(day))+'</b>'
+    +'<button class="btn sec sm" onclick="shiftDay(1)">اليوم اللي بعده ▶</button>'
+    +'</div>';
+  html+='<input class="search" id="qBox" placeholder="دوّر باسم العميل أو رقم الموبايل" value="'+esc(listSearch)+'" oninput="doSearch(this.value)">';
+  html+='<div class="chips">'
+    +chip('all','الكل')+chip('booked','محجوز')+chip('done','خلص')+chip('noshow','ماجاش')+chip('canceled','ملغي')
+    +'</div>';
+  if(!list.length) html+='<div class="card"><div class="muted">مفيش مواعيد في اليوم ده بالفلتر ده.</div></div>';
+  else html+=list.map(apptCard).join('');
+  html+='<button class="btn" style="margin-top:12px" onclick="openApptForm('+listDay+')">➕ موعد جديد في اليوم ده</button>';
+  return html;
+}
+function chip(k,label){ return '<button class="chip '+(listFilter===k?'on':'')+'" onclick="setFilter(\''+k+'\')">'+label+'</button>' }
+function setFilter(k){ listFilter=k; render() }
+function shiftDay(n){ listDay+=n; render() }
+function doSearch(v){ listSearch=v; var d=document.getElementById('view'); render(); var box=document.getElementById('qBox'); if(box){ box.focus(); box.value=v; box.setSelectionRange(v.length,v.length) } }
+
+function vServices(){
+  var html='<h2>الخدمات والأسعار</h2>';
+  if(!db.services.length){
+    html+='<div class="card"><div class="muted">ضيف الخدمات اللي بتقدمها (قص شعر، كشف، تنظيف بشرة…) عشان تحجز بضغطة وتفلتر الأوقات على حسب مدة كل خدمة.</div></div>';
+  } else {
+    html+=db.services.map(function(s){
+      return '<div class="card"><div class="row between"><div class="grow"><div style="font-weight:800">'+esc(s.name)+'</div>'
+        +'<div class="muted">'+num(s.mins)+' دقيقة · '+money(s.price)+'</div></div>'
+        +'<button class="btn sec sm" onclick="openSvcForm(\''+s.id+'\')">تعديل</button></div></div>';
+    }).join('');
+  }
+  html+='<button class="btn" onclick="openSvcForm()">➕ خدمة جديدة</button>';
+  if(!full()) html+='<div class="lock" style="margin-top:12px">الخدمات المتعددة في النسخة الكاملة. النسخة المجانية بتحجز بخدمة واحدة مكتوبة في الملاحظات.</div>';
+  return html;
+}
+function openSvcForm(id){
+  if(!id && !full() && db.services.length>=1){
+    sheet('<h3>خدمة واحدة في النسخة المجانية</h3><p class="muted">النسخة الكاملة بتخليك تضيف كل خدماتك بمددها وأسعارها.</p><button class="btn" onclick="openActivate()">عندي كود تفعيل</button><button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">بعدين</button>');
+    return;
+  }
+  var s=id?svc(id):null;
+  sheet('<h3>'+(s?'تعديل خدمة':'خدمة جديدة')+'</h3>'
+    +'<div class="field"><label>اسم الخدمة</label><input id="sName" value="'+esc(s?s.name:'')+'" placeholder="قص شعر / كشف / تنظيف بشرة"></div>'
+    +'<div class="grid2"><div class="field"><label>المدة (دقيقة)</label><input id="sMins" inputmode="numeric" value="'+(s?num(s.mins):30)+'"></div>'
+    +'<div class="field"><label>السعر (جنيه)</label><input id="sPrice" inputmode="numeric" value="'+(s?num(s.price):0)+'"></div></div>'
+    +'<button class="btn" onclick="saveSvc(\''+(s?s.id:'')+'\')">حفظ</button>'
+    +(s?'<button class="btn warn" style="margin-top:10px" onclick="delSvc(\''+s.id+'\')">امسح الخدمة</button>':'')
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">إلغاء</button>');
+}
+function saveSvc(id){
+  var name=document.getElementById('sName').value.trim();
+  if(!name){ toast('اكتب اسم الخدمة'); return }
+  var mins=num(document.getElementById('sMins').value)||30, price=num(document.getElementById('sPrice').value);
+  if(id){ var s=svc(id); if(s){ s.name=name; s.mins=mins; s.price=price } }
+  else { db.services.push({id:uid(),name:name,mins:mins,price:price}) }
+  save(); closeSheet(); render(); toast('اتحفظت ✓');
+}
+function delSvc(id){
+  db.services=db.services.filter(function(s){ return s.id!==id });
+  save(); closeSheet(); render(); toast('اتمسحت');
+}
+
+/* ================== حجز موعد ================== */
+function openApptForm(dayOffset,id){
+  var a=id?find(id):null;
+  if(!a && !full() && monthCount()>=FREE_APPT){
+    sheet('<h3>وصلت لحد النسخة المجانية</h3><p class="muted">النسخة المجانية بتسجل '+FREE_APPT+' موعد في الشهر. النسخة الكاملة بلا حدود وبتفتح الوصل والتقرير والتذكيرات.</p>'
+      +'<button class="btn" onclick="openActivate()">عندي كود تفعيل</button>'
+      +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">بعدين</button>');
+    return;
+  }
+  var base=startOfDay(Date.now())+((dayOffset||0)*86400000);
+  var d0=a?a.start:base;
+  var svcOpts='<option value="">— من غير خدمة —</option>'+db.services.map(function(s){ return '<option value="'+s.id+'"'+(a&&a.serviceId===s.id?' selected':'')+'>'+esc(s.name)+'</option>' }).join('');
+  sheet('<h3>'+(a?'تعديل موعد':'موعد جديد')+'</h3>'
+    +'<div class="field"><label>اسم العميل</label><input id="fCust" value="'+esc(a?a.cust:'')+'" placeholder="اسم العميل"></div>'
+    +'<div class="field"><label>الموبايل (للتذكير على واتساب)</label><input id="fPhone" inputmode="tel" value="'+esc(a?a.phone:'')+'" placeholder="01xxxxxxxxx"></div>'
+    +'<div class="field"><label>الخدمة</label><select id="fSvc" onchange="recalcSlots()">'+svcOpts+'</select></div>'
+    +'<div class="field"><label>اليوم</label><input id="fDay" type="date" value="'+dateInputVal(d0)+'" onchange="recalcSlots()"></div>'
+    +'<div class="field"><label>الميعاد</label><div class="chips" id="slotBox"></div><div class="hint">الأوقات المشغولة مش بتظهر. لو محتاج وقت بره مواعيد العمل عدّل المواعيد من الإعدادات.</div></div>'
+    +'<div class="grid2"><div class="field"><label>السعر (جنيه)</label><input id="fPrice" inputmode="numeric" value="'+(a?num(a.price):'')+'" placeholder="يتحدد من الخدمة"></div>'
+    +'<div class="field"><label>دفع مقدمًا</label><input id="fPaid" inputmode="numeric" value="'+(a?num(a.paid):0)+'"></div></div>'
+    +'<div class="field"><label>ملاحظات</label><input id="fNote" value="'+esc(a?a.note:'')+'" placeholder="مثال: عميل جديد / عايز لون معين"></div>'
+    +'<button class="btn" onclick="saveAppt(\''+(a?a.id:'')+'\')">'+(a?'حفظ التعديل':'احجز الموعد')+'</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">إلغاء</button>');
+  window.__selSlot=a?Math.floor(((a.start-startOfDay(a.start))/60000)):null;
+  recalcSlots();
+}
+function chosenSvc(){
+  var el=document.getElementById('fSvc'); if(!el) return null;
+  return el.value?svc(el.value):null;
+}
+function recalcSlots(){
+  var box=document.getElementById('slotBox'); if(!box) return;
+  var dayEl=document.getElementById('fDay');
+  var dayTs=parseDateInput(dayEl?dayEl.value:'')||startOfDay(Date.now());
+  var s=chosenSvc(), d=s?num(s.mins):(num(db.hours.slot)||30);
+  if(s && document.getElementById('fPrice') && !document.getElementById('fPrice').value) document.getElementById('fPrice').value=num(s.price);
+  var all=slotsFor(dayTs), base=startOfDay(dayTs), html='';
+  for(var i=0;i<all.length;i++){
+    var m=all[i], st=base+m*60000;
+    var busy=busyAt(st,d);
+    var sel=(window.__selSlot===m);
+    if(busy && !sel) continue;
+    html+='<button class="chip '+(sel?'on':'')+'" onclick="pickSlot('+m+')">'+hhmm(st)+'</button>';
+  }
+  if(!html) html='<div class="muted">اليوم ده مليان. غيّر اليوم أو وسّع مواعيد العمل من الإعدادات.</div>';
+  box.innerHTML=html;
+}
+function pickSlot(m){ window.__selSlot=m; recalcSlots() }
+function saveAppt(id){
+  var cust=(document.getElementById('fCust').value||'').trim();
+  if(!cust){ toast('اكتب اسم العميل'); return }
+  var phone=(document.getElementById('fPhone').value||'').trim();
+  var dayTs=parseDateInput(document.getElementById('fDay').value);
+  if(!dayTs){ toast('اختار اليوم'); return }
+  if(window.__selSlot==null){ toast('اختار الميعاد'); return }
+  var s=chosenSvc();
+  var d=s?num(s.mins):(num(db.hours.slot)||30);
+  var start=startOfDay(dayTs)+window.__selSlot*60000;
+  var priceEl=document.getElementById('fPrice'), price=priceEl&&priceEl.value!==''?num(priceEl.value):(s?num(s.price):0);
+  var paid=num(document.getElementById('fPaid').value), note=document.getElementById('fNote').value||'';
+  var clash=busyAt(start,d);
+  if(clash && (!id || clash.id!==id)){ toast('الوقت ده محجوز لـ '+clash.cust); return }
+  if(id){
+    var a=find(id); if(!a) return;
+    a.cust=cust; a.phone=phone; a.serviceId=s?s.id:''; a.serviceName=s?s.name:''; a.dur=d; a.start=start; a.price=price; a.paid=paid; a.note=note;
+    save(); closeSheet(); render(); toast('اتعدّل ✓');
+  } else {
+    var rec={id:uid(),cust:cust,phone:phone,serviceId:s?s.id:'',serviceName:s?s.name:'',dur:d,start:start,price:price,paid:paid,note:note,status:'booked',createdAt:Date.now()};
+    db.appts.push(rec); save(); closeSheet(); render(); toast('اتحجز ✓ '+hhmm(start));
+    setTimeout(function(){ msgSheet(rec.id,'confirm') },250);
+  }
+}
+
+/* ================== موعد واحد ================== */
+function openAppt(id){
+  var a=find(id); if(!a) return;
+  sheet('<h3>'+esc(a.cust)+'</h3>'
+    +'<div class="card" style="background:#fff;margin:8px 0">'
+    +'<div class="kv"><span>الميعاد</span><b>'+fmtDay(a.start)+' · '+hhmm(a.start)+'</b></div>'
+    +'<div class="kv"><span>الخدمة</span><b>'+esc(svcName(a))+' ('+dur(a)+' د)</b></div>'
+    +'<div class="kv"><span>السعر</span><b>'+money(priceOf(a))+'</b></div>'
+    +'<div class="kv"><span>المدفوع</span><b>'+money(paidOf(a))+'</b></div>'
+    +'<div class="kv"><span>الباقي</span><b class="red">'+money(restOf(a))+'</b></div>'
+    +'<div class="kv"><span>الموبايل</span><b>'+esc(a.phone||'—')+'</b></div>'
+    +'<div class="kv"><span>الحالة</span><b>'+ST[a.status]+'</b></div>'
+    +'</div>'
+    +'<div class="grid2" style="margin-bottom:10px">'
+    +'<button class="btn sm" style="width:100%" onclick="markAppt(\''+a.id+'\',\'done\')">خلص ✓</button>'
+    +'<button class="btn sec sm" style="width:100%" onclick="markAppt(\''+a.id+'\',\'noshow\')">ماجاش</button>'
+    +'</div>'
+    +'<button class="btn acc" onclick="msgSheet(\''+a.id+'\',\'remind\')">📲 تذكير واتساب</button>'
+    +'<div class="grid2" style="margin-top:10px">'
+    +'<button class="btn sec sm" style="width:100%" onclick="openApptForm(0,\''+a.id+'\')">تعديل</button>'
+    +'<button class="btn sec sm" style="width:100%" onclick="slip(\''+a.id+'\')">وصل الموعد</button>'
+    +'</div>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="cancelAppt(\''+a.id+'\')">إلغاء الموعد</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">قفل</button>');
+}
+function markAppt(id,st){
+  var a=find(id); if(!a) return;
+  a.status=st; if(st==='done'){ a.doneAt=Date.now(); if(restOf(a)>0) a.paid=priceOf(a) }
+  save(); closeSheet(); render(); toast(st==='done'?'تمام، اتسجل إنه خلص ✓':'اتسجل إنه ماجاش');
+}
+function cancelAppt(id){
+  var a=find(id); if(!a) return;
+  a.status='canceled'; save(); closeSheet(); render(); toast('اتلغى');
+}
+
+/* ================== واتساب ================== */
+function waPhone(p){
+  var d=String(p||'').replace(/[^\d]/g,'');
+  if(!d) return '';
+  if(d.indexOf('00')===0) d=d.slice(2);
+  if(d.indexOf('20')===0) return d;
+  if(d.charAt(0)==='0') return '20'+d.slice(1);
+  if(d.length===10) return '20'+d;
+  return d;
+}
+function waMsg(a,kind){
+  var shop=db.shop||'المكان';
+  var head='أهلاً '+a.cust+'، ';
+  if(kind==='confirm'){
+    return head+'موعدك في '+shop+' اتأكد: '+fmtDay(a.start)+' الساعة '+hhmm(a.start)
+      +(svcName(a)?(' — '+svcName(a)):'')
+      +'. لو محتاج تغيّره كلمنا.';
+  }
+  if(kind==='remind'){
+    return 'تذكير من '+shop+': معادك '+fmtDay(a.start)+' الساعة '+hhmm(a.start)
+      +(svcName(a)?(' ('+svcName(a)+')'):'')
+      +'. مستنيينك.';
+  }
+  if(kind==='noshow'){
+    return head+'كان معادك في '+shop+' '+fmtDay(a.start)+' الساعة '+hhmm(a.start)+' ومجتش. تحب نحجزلك ميعاد تاني؟';
+  }
+  return head+'شكرًا لزيارتك '+shop+' النهاردة.';
+}
+function sendWa(id,kind){
+  var a=find(id); if(!a) return;
+  var ph=waPhone(a.phone), txt=encodeURIComponent(waMsg(a,kind));
+  window.open(ph?('https://wa.me/'+ph+'?text='+txt):('https://wa.me/?text='+txt),'_blank');
+}
+function msgSheet(id,kind){
+  var a=find(id); if(!a) return;
+  var k=kind||'remind';
+  sheet('<h3>رسالة للعميل</h3><p class="muted">هتفتح في واتساب جاهزة — تبعت زي ما هي.</p>'
+    +'<div class="card" style="background:#f2f8f5;margin:10px 0"><div style="font-size:15px;line-height:1.7">'+esc(waMsg(a,k))+'</div></div>'
+    +'<button class="btn" onclick="sendWa(\''+a.id+'\',\''+k+'\')">📲 افتح واتساب وابعت</button>'
+    +'<div class="grid3" style="margin-top:10px">'
+    +'<button class="btn sec sm" style="width:100%" onclick="msgSheet(\''+a.id+'\',\'confirm\')">تأكيد</button>'
+    +'<button class="btn sec sm" style="width:100%" onclick="msgSheet(\''+a.id+'\',\'remind\')">تذكير</button>'
+    +'<button class="btn sec sm" style="width:100%" onclick="msgSheet(\''+a.id+'\',\'noshow\')">ماجاش</button>'
+    +'</div><button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">قفل</button>');
+}
+
+/* ================== وصل الموعد ================== */
+function slipHTML(a){
+  var shop=db.shop||'المكان';
+  return '<div style="font-family:Tahoma,Arial,sans-serif;color:#000">'
+    +'<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px">'
+    +'<div style="font-size:20px;font-weight:800">'+esc(shop)+'</div>'
+    +'<div style="font-size:14px">وصل موعد</div></div>'
+    +'<table style="width:100%;font-size:14px;border-collapse:collapse">'
+    +'<tr><td style="padding:4px 0">العميل</td><td style="text-align:left">'+esc(a.cust)+'</td></tr>'
+    +(a.phone?'<tr><td style="padding:4px 0">الموبايل</td><td style="text-align:left">'+esc(a.phone)+'</td></tr>':'')
+    +'<tr><td style="padding:4px 0">اليوم</td><td style="text-align:left">'+fmtDay(a.start)+'</td></tr>'
+    +'<tr><td style="padding:4px 0">الساعة</td><td style="text-align:left">'+hhmm(a.start)+'</td></tr>'
+    +'<tr><td style="padding:4px 0">الخدمة</td><td style="text-align:left">'+esc(svcName(a))+'</td></tr>'
+    +'<tr><td style="padding:4px 0">المدة</td><td style="text-align:left">'+dur(a)+' دقيقة</td></tr>'
+    +'<tr><td style="padding:4px 0">السعر</td><td style="text-align:left">'+money(priceOf(a))+'</td></tr>'
+    +(paidOf(a)>0?'<tr><td style="padding:4px 0">دفع مقدمًا</td><td style="text-align:left">'+money(paidOf(a))+'</td></tr>':'')
+    +'</table>'
+    +'<div style="font-size:12.5px;margin-top:14px;border-top:1px dashed #000;padding-top:8px">'
+    +'برجاء الحضور قبل المعاد بـ ١٠ دقايق. لو محتاج تغيّر المعاد كلمنا قبلها.'+(db.phone?('<br>تليفون: '+esc(db.phone)):'')+'</div></div>';
+}
+function slip(id){
+  var a=find(id); if(!a) return;
+  if(!full()){ closeSheet(); openActivate(); return }
+  document.getElementById('printArea').innerHTML=slipHTML(a);
+  closeSheet();
+  setTimeout(function(){ window.print() },200);
+}
+function shareSlip(id){
+  var a=find(id); if(!a) return;
+  var txt='موعد في '+(db.shop||'المكان')+'\n'+a.cust+'\n'+fmtDay(a.start)+' الساعة '+hhmm(a.start)+'\n'+svcName(a);
+  var ph=waPhone(a.phone);
+  window.open(ph?('https://wa.me/'+ph+'?text='+encodeURIComponent(txt)):('https://wa.me/?text='+encodeURIComponent(txt)),'_blank');
+}
+
+/* ================== التقرير ================== */
+function vReport(){
+  if(!full()){
+    var t0=apptsOn(Date.now());
+    var done0=t0.filter(function(a){ return a.status==='done' }).length;
+    return '<h2>تقرير النهاردة</h2>'
+      +'<div class="grid3" style="margin-bottom:12px">'
+      +'<div class="stat"><b>'+t0.length+'</b><span>مواعيد النهاردة</span></div>'
+      +'<div class="stat"><b>'+done0+'</b><span>خلصوا</span></div>'
+      +'<div class="stat"><b>'+sh(t0.reduce(function(s,a){ return a.status==='canceled'?s:s+priceOf(a) },0))+'</b><span>قيمة اليوم</span></div></div>'
+      +'<div class="lock">تقرير الشهر (الحضور، اللي ماجوش، وأكتر الخدمات) في النسخة الكاملة.</div>'
+      +'<button class="btn" style="margin-top:12px" onclick="openActivate()">عندي كود تفعيل</button>';
+  }
+  var m=monthRange(), list=apptIn(m);
+  var today=apptsOn(Date.now());
+  var done=list.filter(function(a){ return a.status==='done' });
+  var noshow=list.filter(function(a){ return a.status==='noshow' });
+  var revenue=done.reduce(function(s,a){ return s+priceOf(a) },0);
+  var expect=list.filter(function(a){ return a.status==='booked' }).reduce(function(s,a){ return s+priceOf(a) },0);
+  var rate=list.length?Math.round(done.length*100/(done.length+noshow.length||1)):0;
+  var bySvc={};
+  list.forEach(function(a){ var n=svcName(a); bySvc[n]=(bySvc[n]||0)+1 });
+  var rows=Object.keys(bySvc).map(function(k){ return '<tr><td>'+esc(k)+'</td><td>'+bySvc[k]+'</td></tr>' }).join('');
+  var week='';
+  for(var i=6;i>=0;i--){
+    var d=Date.now()-i*86400000, dl=apptsOn(d);
+    week+='<tr><td>'+fmtDay(d)+'</td><td>'+dl.length+'</td><td>'+dl.filter(function(a){ return a.status==='done' }).length+'</td></tr>';
+  }
+  return '<h2>تقرير '+MONTHS[new Date().getMonth()]+'</h2>'
+    +'<div class="grid3" style="margin-bottom:12px">'
+    +'<div class="stat"><b>'+list.length+'</b><span>مواعيد الشهر</span></div>'
+    +'<div class="stat"><b>'+done.length+'</b><span>خلصوا</span></div>'
+    +'<div class="stat"><b>'+noshow.length+'</b><span>ماجوش</span></div></div>'
+    +'<div class="card"><div class="kv"><span>فلوس اتقبضت (مواعيد خلصت)</span><b class="green">'+money(revenue)+'</b></div>'
+    +'<div class="kv"><span>مواعيد جاية متوقعة</span><b>'+money(expect)+'</b></div>'
+    +'<div class="kv"><span>مواعيد النهاردة</span><b>'+today.length+'</b></div>'
+    +'<div class="kv"><span>نسبة الحضور</span><b>'+rate+'%</b></div></div>'
+    +'<div class="card"><h3>أكتر الخدمات طلبًا</h3><table class="rep"><tr><th>الخدمة</th><th>عدد</th></tr>'+(rows||'<tr><td colspan="2">مفيش بيانات</td></tr>')+'</table></div>'
+    +'<div class="card"><h3>آخر ٧ أيام</h3><table class="rep"><tr><th>اليوم</th><th>مواعيد</th><th>خلصوا</th></tr>'+week+'</table></div>'
+    +(full()?'':'<div class="lock">تقرير الشهر في النسخة الكاملة. النسخة المجانية بتوريك مواعيد النهاردة بس.</div>');
+}
+function vSettings(){
+  return '<h2>الإعدادات</h2>'
+    +'<div class="card">'
+    +'<div class="field"><label>اسم المكان</label><input id="stShop" value="'+esc(db.shop)+'" placeholder="عيادة د. … / صالون …"></div>'
+    +'<div class="field"><label>تليفون المكان (يظهر في الوصل)</label><input id="stPhone" inputmode="tel" value="'+esc(db.phone)+'"></div>'
+    +'<button class="btn sm" style="width:100%" onclick="saveShop()">حفظ البيانات</button></div>'
+    +'<div class="card"><h3>مواعيد العمل</h3>'
+    +'<div class="grid3"><div class="field"><label>من</label><input id="stOpen" type="time" value="'+esc(db.hours.open)+'"></div>'
+    +'<div class="field"><label>لحد</label><input id="stClose" type="time" value="'+esc(db.hours.close)+'"></div>'
+    +'<div class="field"><label>كل كام دقيقة</label><select id="stSlot"><option value="15"'+(db.hours.slot===15?' selected':'')+'>١٥</option><option value="20"'+(db.hours.slot===20?' selected':'')+'>٢٠</option><option value="30"'+(db.hours.slot===30?' selected':'')+'>٣٠</option><option value="45"'+(db.hours.slot===45?' selected':'')+'>٤٥</option><option value="60"'+(db.hours.slot===60?' selected':'')+'>٦٠</option></select></div></div>'
+    +'<button class="btn sm" style="width:100%" onclick="saveHours()">حفظ المواعيد</button></div>'
+    +'<div class="card"><h3>النسخة</h3>'
+    +'<div class="kv"><span>الحالة</span><b>'+(full()?'كاملة ✓':'مجانية')+'</b></div>'
+    +'<button class="btn '+(full()?'sec':'')+'" style="margin-top:8px" onclick="openActivate()">'+(full()?'شوف الكود':'عندي كود تفعيل')+'</button></div>'
+    +'<div class="card"><h3>النسخة الاحتياطية</h3><p class="muted">كل حاجة محفوظة على الموبايل. نزّل نسخة كل فترة، ولو غيّرت الموبايل رجّعها من الملف.</p>'
+    +'<button class="btn sec sm" style="width:100%" onclick="exportData()">⬇️ نزّل نسخة احتياطية</button>'
+    +'<label class="btn sec sm" style="width:100%;margin-top:8px;text-align:center">⬆️ رجّع من ملف<input type="file" accept="application/json" style="display:none" onchange="importData(this)"></label></div>'
+    +'<div class="card"><button class="btn ghost sm" style="width:100%" onclick="seedDemo()">حمّل بيانات مثال</button>'
+    +'<button class="btn warn sm" style="width:100%;margin-top:8px" onclick="wipeAll()">امسح كل البيانات</button></div>'
+    +'<p class="muted" style="text-align:center;font-size:13px">مواعيدي · شغال من غير نت · بياناتك على موبايلك بس</p>';
+}
+function saveShop(){
+  db.shop=document.getElementById('stShop').value.trim();
+  db.phone=document.getElementById('stPhone').value.trim();
+  save(); render(); toast('اتحفظ ✓');
+}
+function saveHours(){
+  var o=document.getElementById('stOpen').value||'10:00', c=document.getElementById('stClose').value||'22:00';
+  if(minOfDay(c)<=minOfDay(o)){ toast('وقت القفل لازم يكون بعد الفتح'); return }
+  db.hours={open:o,close:c,slot:num(document.getElementById('stSlot').value)||30};
+  save(); render(); toast('مواعيد العمل اتحفظت ✓');
+}
+function wipeAll(){
+  sheet('<h3>تمسح كل المواعيد؟</h3><p class="muted">هيتمسح كل حاجة من على الموبايل — مفيش رجوع بعد كده.</p>'
+    +'<button class="btn warn" onclick="doWipe()">امسح</button><button class="btn sec" style="margin-top:10px" onclick="closeSheet()">لا</button>');
+}
+function doWipe(){ db=blank(); save(); closeSheet(); setTab('home'); toast('اتمسح كله') }
+
+/* ================== نسخة احتياطية ================== */
+function exportData(){
+  try{
+    var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='mawaidi-backup-'+dateInputVal(Date.now())+'.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },1500);
+    toast('نزلت النسخة ✓');
+  }catch(e){ toast('مش قادر ينزّل — جرب من كروم') }
+}
+function importData(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d||!d.appts) throw new Error('bad');
+      db=d; if(!db.lic) db.lic={on:false,code:''}; if(!db.services) db.services=[]; if(!db.hours) db.hours={open:'10:00',close:'22:00',slot:30};
+      save(); render(); toast('رجعت البيانات ✓ ('+db.appts.length+' موعد)');
+    }catch(e){ toast('الملف مش صح') }
+  };
+  r.readAsText(f);
+}
+
+/* ================== التفعيل والتثبيت ================== */
+function openActivate(){
+  sheet('<h3>كود التفعيل</h3>'
+    +'<p class="muted">الكود بيوصلك على الواتساب بعد التحويل على فودافون كاش (01060106203). اكتبه مرة واحدة ويفضل محفوظ.</p>'
+    +'<div class="field"><label>الكود</label><input id="actCode" inputmode="numeric" placeholder="0000-0000-0000" style="text-align:center;letter-spacing:2px;font-size:20px"></div>'
+    +'<button class="btn" onclick="doActivate()">فعّل النسخة الكاملة</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">بعدين</button>'
+    +'<div class="muted" style="margin-top:12px;font-size:13.5px">لو الكود مش شغال ابعتلنا على واتساب 01552488196.</div>');
+}
+function doActivate(){
+  var v=(document.getElementById('actCode').value||'');
+  if(checkCode(v)){ db.lic={on:true,code:digitsOnly(v)}; save(); closeSheet(); render(); toast('النسخة الكاملة اتفعلت ✓') }
+  else { toast('الكود مش صح — راجعه تاني') }
+}
+function openInstall(){
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/i.test(ua);
+  var steps=ios
+    ?'<div class="card"><b>على الآيفون (سفاري):</b><div class="muted" style="margin-top:6px">١) دوس زرار المشاركة ⬆️.<br>٢) اختار «إضافة إلى الشاشة الرئيسية».<br>٣) دوس «إضافة».</div></div>'
+    :'<div class="card"><b>على الأندرويد (كروم):</b><div class="muted" style="margin-top:6px">١) من فوق على اليمين دوس ⋮<br>٢) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٣) دوس «تثبيت».</div></div>';
+  sheet('<h3>ثبّت مواعيدي على موبايلك</h3>'+steps+'<div class="muted">بعد التثبيت هتلاقي أيقونة «مواعيدي» على الشاشة وتفتح من غير نت.</div>'
+    +'<button class="btn" style="margin-top:14px" onclick="closeSheet()">تمام</button>');
+}
+
+/* ================== مثال ================== */
+function seedDemo(){
+  if(!db.shop) db.shop='صالون النور';
+  if(!db.services.length){
+    db.services.push({id:'sv1',name:'قص شعر',mins:30,price:120});
+    db.services.push({id:'sv2',name:'صبغة',mins:60,price:350});
+    db.services.push({id:'sv3',name:'تنظيف بشرة',mins:45,price:250});
+  }
+  var base=startOfDay(Date.now());
+  var demo=[
+    {cust:'أحمد سيد',phone:'01000000001',serviceId:'sv1',dur:30,m:10*60,status:'booked',note:'عميل جديد'},
+    {cust:'منى حسن',phone:'01000000002',serviceId:'sv2',dur:60,m:11*60+30,status:'booked',note:''},
+    {cust:'كريم فؤاد',phone:'01000000003',serviceId:'sv1',dur:30,m:9*60,status:'done',note:''},
+    {cust:'سارة علي',phone:'01000000004',serviceId:'sv3',dur:45,m:13*60,status:'noshow',note:''}
+  ];
+  demo.forEach(function(d){
+    if(db.appts.some(function(x){ return x.cust===d.cust && startOfDay(x.start)===base })) return;
+    db.appts.push({id:uid(),cust:d.cust,phone:d.phone,serviceId:d.serviceId,serviceName:'',dur:d.dur,start:base+d.m*60000,price:0,paid:0,note:d.note,status:d.status,createdAt:Date.now()});
+  });
+  save(); render(); toast('دي مواعيد مثال — امسحها وقت ما تحب');
+}
+
+/* ================== الإقلاع ================== */
+function params(){
+  var p={}, h=location.hash.replace(/^#/,'');
+  h.split('&').forEach(function(kv){ if(!kv) return; var a=kv.split('='); p[a[0]]=a.length>1?a[1]:'1' });
+  return p;
+}
+function boot(){
+  var p=params();
+  if(p.silent) window.__silent=1;
+  if(p.demo) seedDemo();
+  if(p.tab) tab=p.tab;
+  if(p.shop){ db.shop=decodeURIComponent(p.shop); save() }
+  render();
+  if(p.sheet==='new') openApptForm();
+  if(p.appt){ var a=(p.appt==='first'?db.appts[0]:find(p.appt)); if(a) openAppt(a.id) }
+  if(p.lic){ openActivate(); var el=document.getElementById('actCode'); if(el&&p.lic!=='1') el.value=decodeURIComponent(p.lic) }
+  if(p.selftest) runSelfTest();
+}
+
+/* ================== اختبار ذاتي ================== */
+function runSelfTest(){
+  var out=[], pass=0, fail=0;
+  function ok(name,cond,extra){ if(cond){ pass++; out.push('PASS  '+name) } else { fail++; out.push('FAIL  '+name+(extra!==undefined?('  → '+extra):'')) } }
+  var backup=JSON.stringify(db);
+  try{
+    db=blank();
+    ok('رقم عربي', num('١٢٣')===123, num('١٢٣'));
+    ok('فلوس', money(1500)==='1,500 ج.م', money(1500));
+    ok('دقايق اليوم', minOfDay('10:30')===630, minOfDay('10:30'));
+    var dts=parseDateInput('2026-12-20');
+    ok('تاريخ من الحقل', dateInputVal(dts)==='2026-12-20', dateInputVal(dts));
+    ok('عدد الأوقات', slotsFor(dts).length===24, slotsFor(dts).length);
+
+    db.services.push({id:'sv1',name:'قص شعر',mins:30,price:120});
+    db.hours={open:'10:00',close:'22:00',slot:30};
+
+    openApptForm();
+    document.getElementById('fCust').value='أحمد سيد';
+    document.getElementById('fPhone').value='01012345678';
+    document.getElementById('fSvc').value='sv1';
+    document.getElementById('fDay').value='2026-12-20';
+    recalcSlots();
+    ok('الأوقات المتاحة ظاهرة', document.getElementById('slotBox').innerHTML.indexOf('١٠:٠٠')>=0 || document.getElementById('slotBox').innerHTML.indexOf('10:00')>=0);
+    pickSlot(600);
+    saveAppt('');
+    var a1=db.appts[0];
+    ok('الحجز اتسجل', db.appts.length===1 && a1.cust==='أحمد سيد', db.appts.length);
+    ok('السعر اتاخد من الخدمة', priceOf(a1)===120, priceOf(a1));
+    ok('الميعاد صح', new Date(a1.start).getHours()===10 && new Date(a1.start).getDate()===20, a1.start);
+    ok('المدة من الخدمة', dur(a1)===30, dur(a1));
+
+    ok('التزاحم مرفوض', busyAt(a1.start+15*60000,30)===a1);
+    ok('الوقت اللي بعده فاضي', busyAt(a1.start+30*60000,30)===null);
+    var fs=freeSlots(dts,30);
+    ok('الوقت المحجوز اختفى من المتاح', fs.indexOf(600)<0 && fs.length===23, fs.length);
+
+    openApptForm();
+    document.getElementById('fCust').value='تاني';
+    document.getElementById('fSvc').value='sv1';
+    document.getElementById('fDay').value='2026-12-20';
+    pickSlot(600);
+    saveAppt('');
+    ok('حجز فوق نفس الوقت اترفض', db.appts.length===1, db.appts.length);
+
+    ok('الباقي محسوب', restOf(a1)===120, restOf(a1));
+    a1.paid=50; save();
+    ok('الباقي بعد العربون', restOf(a1)===70, restOf(a1));
+    markAppt(a1.id,'done');
+    ok('خلص = اتحسب كله', find(a1.id).status==='done' && restOf(find(a1.id))===0, find(a1.id).status);
+
+    ok('رقم واتساب دولي', waPhone('01012345678')==='201012345678', waPhone('01012345678'));
+    ok('رقم واتساب فيه +', waPhone('+20 101 234 5678')==='201012345678', waPhone('+20 101 234 5678'));
+    var m=waMsg(a1,'remind');
+    ok('رسالة التذكير فيها اليوم والوقت', m.indexOf('20 ديسمبر')>=0 && m.indexOf('10:00')>=0, m);
+    ok('رسالة التأكيد فيها اسم المكان', waMsg(a1,'confirm').indexOf('صالون')>=0 || waMsg(a1,'confirm').indexOf('المكان')>=0);
+
+    var sl=slipHTML(a1);
+    ok('الوصل فيه العميل والخدمة', sl.indexOf('أحمد سيد')>=0 && sl.indexOf('قص شعر')>=0);
+
+    var re=load();
+    ok('الحفظ على الجهاز', re.appts.length===1 && re.appts[0].cust==='أحمد سيد');
+
+    render();
+    ok('النهاردة بتفتح', document.getElementById('view').innerHTML.length>100);
+    setTab('list');
+    ok('قائمة المواعيد شغالة', document.getElementById('view').innerHTML.indexOf('المواعيد')>=0 || document.getElementById('view').innerHTML.indexOf('دوّر')>=0);
+    setTab('services');
+    ok('الخدمات بتعرض الخدمة', document.getElementById('view').innerHTML.indexOf('قص شعر')>=0);
+    setTab('report');
+    ok('التقرير بيفتح', document.getElementById('view').innerHTML.indexOf('تقرير')>=0);
+    setTab('settings');
+    ok('الإعدادات بتفتح', document.getElementById('view').innerHTML.indexOf('مواعيد العمل')>=0);
+    setTab('home');
+
+    var code=codeFor(1);
+    ok('كود التفعيل الصحيح', checkCode(code)===true, code);
+    ok('كود غلط', checkCode('1111-2222-3333')===false);
+    ok('كود بأرقام عربية', checkCode(prettyCode(code).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(+d) }))===true);
+
+    db.appts=[]; db.lic={on:false,code:''};
+    for(var i=0;i<FREE_APPT;i++){ db.appts.push({id:'x'+i,cust:'ع'+i,phone:'',serviceId:'',dur:30,start:startOfDay(Date.now())+i*60000,price:100,paid:0,note:'',status:'booked'}) }
+    save(); openApptForm();
+    ok('حد النسخة المجانية بيمنع', document.getElementById('sheetBody').innerHTML.indexOf('وصلت لحد')>=0);
+    closeSheet();
+    db.lic={on:true,code:'test'};
+    openApptForm();
+    ok('الكاملة بتفتح الفورم', document.getElementById('sheetBody').innerHTML.indexOf('اسم العميل')>=0);
+    closeSheet();
+
+    ok('النسخة الاحتياطية JSON صالح', JSON.parse(JSON.stringify(db)).appts.length===FREE_APPT);
+  }catch(e){
+    fail++; out.push('FAIL  استثناء: '+(e&&e.message?e.message:e));
+  }
+  db=JSON.parse(backup); save(); render();
+  var pre=document.createElement('pre');
+  pre.id='selftestOut';
+  pre.style.cssText='position:fixed;inset:0;z-index:999;background:#fff;color:#000;font-size:11px;padding:8px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap';
+  pre.textContent='SELFTEST pass='+pass+' fail='+fail+'\n'+out.join('\n');
+  document.body.appendChild(pre);
+  return {pass:pass,fail:fail};
+}
+
+boot();
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js') }catch(e){} }
+</script>
+</body>
+</html>
