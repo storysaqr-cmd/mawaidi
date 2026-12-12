@@ -2,35 +2,112 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مواعيدي — حجز المواعيد للمحلات والعيادات</title>
-<meta name="description" content="برنامج عربي لحجز المواعيد: خدمات ومدد ومواعيد عمل، مواعيد متاحة تلقائيًا، وقائمة حجوزات اليوم. يشتغل من المتصفح على الموبايل وبدون إنترنت.">
-<meta name="theme-color" content="#0f766e">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مواعيدي — دفتر مواعيد العيادة والصالون على الموبايل</title>
+<meta name="description" content="مواعيدي: احجز للعميل في ١٥ ثانية، الأوقات المشغولة مش بتظهر، تذكير واتساب قبل المعاد، وصل موعد، وتقرير شهري. شغال من غير نت، ١٥٠ جنيه.">
+<meta name="theme-color" content="#0d6b4f">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d6b4f'/><text x='32' y='43' font-size='32' text-anchor='middle' fill='white' font-family='Arial'>📅</text></svg>">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:#eef4f1;color:#101c2b;font-size:17px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,#0d6b4f,#063d2c);color:#fff;padding:36px 0 30px;text-align:center}
+.hero .logo{width:76px;height:76px;border-radius:18px;margin:0 auto 14px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hero h1{font-size:29px;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+.hero p{margin:0 auto;max-width:520px;font-size:17px;opacity:.94}
+.cta{display:inline-block;background:#e8730c;color:#fff;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:14px;margin:18px 6px 0;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.cta.alt{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.45)}
+.tiny{font-size:13px;opacity:.82;margin-top:12px}
+section{padding:26px 0}
+h2{font-size:22px;margin:0 0 6px}
+.sub{color:#5c6b7a;margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(16,28,43,.07)}
+.svc h3{margin:0 0 4px;font-size:15.5px}
+.svc p{margin:0;color:#5c6b7a;font-size:14px;line-height:1.55}
+.svc .ic{font-size:19px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 10px}
+.shots img{width:100%;border-radius:16px;box-shadow:0 6px 14px rgba(16,28,43,.16)}
+.price{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(16,28,43,.08);border:2px solid #0d6b4f}
+.amount{font-size:40px;font-weight:800;color:#0d6b4f;line-height:1}
+.amount small{font-size:17px;font-weight:700}
+.old{color:#8d9a92;text-decoration:line-through;font-size:16px;margin-right:8px}
+ul.ticks{list-style:none;padding:0;margin:14px 0 0}
+ul.ticks li{padding:7px 0;border-bottom:1px solid #eef4f1;font-size:15.5px}
+ul.ticks li:before{content:"✓";color:#0f6b4f;font-weight:800;margin-left:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid #eef4f1}
+th{background:#e7f1ec;color:#0d6b4f;font-size:14px}
+td.y{color:#0f6b4f;font-weight:800}
+td.n{color:#a0aba4}
+.step{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 3px rgba(16,28,43,.06)}
+.step .n{background:#0d6b4f;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.step b{display:block}
+.step .m{color:#5c6b7a;font-size:14.5px}
+.num{background:#e7f1ec;border:2px dashed #0d6b4f;border-radius:12px;padding:12px;text-align:center;font-size:24px;font-weight:800;letter-spacing:1px;margin:10px 0;color:#0d6b4f;direction:ltr}
+.faq{background:#fff;border-radius:14px;padding:4px 14px;box-shadow:0 1px 3px rgba(16,28,43,.06)}
+details{padding:12px 0;border-bottom:1px solid #eef4f1}
+details:last-child{border:0}
+summary{font-weight:700;cursor:pointer;font-size:15.5px}
+details p{margin:8px 0 0;color:#5c6b7a;font-size:14.5px}
+footer{background:#063d2c;color:#c3d2e0;padding:26px 0 78px;font-size:14px;text-align:center}
+footer a{color:#c9d9ff}
+.wa{position:fixed;bottom:16px;left:16px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:15px;z-index:10}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <span class="logo">م</span>
-    <div>
-      <strong id="shopName">مواعيدي</strong>
-      <small id="shopSub">حجز المواعيد</small>
-    </div>
+<div class="hero">
+  <img class="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d6b4f'/><text x='32' y='43' font-size='32' text-anchor='middle' fill='white' font-family='Arial'>📅</text></svg>" alt="">
+  <h1>مواعيدي</h1>
+  <p>مواعيدك في ورقة وضايعة، والعميل بيتصل يسأل «فاضل عندك إمتى؟». «مواعيدي» بيحجز في ثانية، بيمنع اتنين في نفس الوقت، وبيفكّرك تبعت للعميل قبل معاده.</p>
+  <a class="cta" href="app.html">جرّبه مجانًا</a>
+  <a class="cta alt" href="#price">السعر</a>
+  <div class="tiny">يفتح على طول من المتصفح، ويتثبّت على الشاشة الرئيسية زي أي تطبيق.</div>
+</div>
+
+<section class="wrap">
+  <h2>اللي بيعمله</h2>
+  <p class="sub">كل ده من الموبايل، من غير نت ومن غير حساب.</p>
+  <div class="grid"><div class="svc"><div class="ic">⚡</div><h3>حجز في ١٥ ثانية</h3><p>اسم العميل، الخدمة، والوقت. البرنامج يديله ميعاد ورقم، وتلاقيه بعدين بالاسم أو الموبايل.</p></div><div class="svc"><div class="ic">🚫</div><h3>مفيش اتنين في نفس الوقت</h3><p>الأوقات المشغولة بتختفي من القايمة، ومدة كل خدمة بتتحسب. مش هتلاقي نفسك واقف لاتنين في نفس الدقيقة.</p></div><div class="svc"><div class="ic">💬</div><h3>تذكير واتساب</h3><p>رسالة جاهزة فيها اليوم والساعة — تبعت بضغطة قبل المعاد، واللي ماجاش تعرف تكلمه.</p></div><div class="svc"><div class="ic">🧾</div><h3>وصل موعد للعميل</h3><p>وصل فيه اليوم والساعة والخدمة والسعر. يتطبع أو يتبعت على واتساب.</p></div><div class="svc"><div class="ic">📅</div><h3>مين جاي النهاردة</h3><p>شاشة واحدة فيها مواعيد النهاردة بالترتيب، والموعد الجاي، وبكرة كمان.</p></div><div class="svc"><div class="ic">⏱</div><h3>خدمات بمدد وأسعار</h3><p>كل خدمة ليها مدة وسعر، فالوقت بيتحسب صح والسعر بيتحط لوحده.</p></div><div class="svc"><div class="ic">📊</div><h3>تقرير الشهر</h3><p>عدد المواعيد، اللي خلصوا، اللي ماجوش، وقيمة الشغل — تعرف شغلك ماشي إزاي.</p></div><div class="svc"><div class="ic">📴</div><h3>من غير نت</h3><p>النت بيقطع؟ مش مشكلة. كل حاجة على الموبايل، مفيش سيرفر ولا حساب.</p></div></div>
+</section>
+
+<section class="wrap">
+  <h2>المجاني والكامل</h2>
+  <p class="sub">جرّب المجاني الأول. لو عجبك، الكود بيفتح كل حاجة ويفضل معاك للأبد.</p>
+  <table><tr><th>الحاجة</th><th>مجاني</th><th>كامل</th></tr><tr><td>عدد المواعيد في الشهر</td><td class="y">١٥ موعد</td><td class="y">بلا حدود</td></tr><tr><td>خدمات وأسعار ومدد</td><td class="y">خدمة واحدة</td><td class="y">بلا حدود</td></tr><tr><td>تذكير وتأكيد على واتساب</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>وصل موعد يتطبع أو يتبعت</td><td class="n">✕</td><td class="y">✓</td></tr><tr><td>تقرير الشهر والحضور</td><td class="n">✕</td><td class="y">✓</td></tr><tr><td>نسخة احتياطية واسترجاع</td><td class="y">✓</td><td class="y">✓</td></tr></table>
+</section>
+
+<section class="wrap" id="price">
+  <h2>السعر</h2>
+  <p class="sub">دفعة واحدة، ومفيش اشتراك شهري ولا تجديد.</p>
+  <div class="price">
+    <div class="amount">١٥٠ <small>جنيه</small></div>
+    <div style="margin-top:8px">دفعة واحدة، ومفيش اشتراك شهري.</div>
+    <ul class="ticks"><li>مواعيد بلا حدود، وخدمات وأسعار بلا حدود.</li><li>وصل موعد يتطبع أو يتبعت للعميل على واتساب.</li><li>تقرير الشهر: الحضور، اللي ماجوش، وقيمة الشغل.</li><li>نسخة احتياطية واسترجاع في أي وقت.</li></ul>
+    <a class="cta" style="display:block;text-align:center;margin-top:16px" href="https://wa.me/201552488196">اطلبه على واتساب</a>
   </div>
-  <button id="trialBadge" class="badge" type="button" hidden></button>
-</header>
-<main id="view" class="view"></main>
-<nav class="tabbar" id="tabbar">
-  <button data-tab="home" type="button"><span>🏠</span>الرئيسية</button>
-  <button data-tab="new" type="button"><span>➕</span>حجز</button>
-  <button data-tab="days" type="button"><span>📅</span>المواعيد</button>
-  <button data-tab="services" type="button"><span>🧰</span>الخدمات</button>
-  <button data-tab="settings" type="button"><span>⚙️</span>الإعدادات</button>
-</nav>
-<div id="modalRoot"></div>
-<div id="toast" class="toast" hidden></div>
-<script src="app.js"></script>
+</section>
+<section class="wrap">
+  <h2>إزاي تشتريه؟</h2>
+  <p class="sub">٤ خطوات، ومش محتاج كارت ولا حساب بنك.</p>
+  <div class="step"><div class="n">١</div><div><b>جرّب النسخة المجانية</b><div class="m">افتح اللينك من موبايلك، وضيفه من الشاشة الرئيسية «إضافة إلى الشاشة الرئيسية».</div></div></div>
+  <div class="step"><div class="n">٢</div><div><b>حوّل ١٥٠ جنيه فودافون كاش</b><div class="m">على الرقم ده:</div><div class="num">01060106203</div></div></div>
+  <div class="step"><div class="n">٣</div><div><b>ابعت صورة التحويل على واتساب</b><div class="m">على <b dir="ltr">01552488196</b> — واكتب اسم المكان.</div></div></div>
+  <div class="step"><div class="n">٤</div><div><b>يوصلك كود التفعيل</b><div class="m">تكتبه في البرنامج من «الإعدادات ← عندي كود تفعيل»، والنسخة الكاملة تفتح على طول. الكود بيشتغل من غير نت.</div></div></div>
+</section>
+
+<section class="wrap">
+  <h2>أسئلة بتتكرر</h2>
+  <div class="faq"><details><summary>محتاج إنترنت؟</summary><p>لأ. أول مرة بس تفتحه وأنت على نت عشان يتحمّل على الموبايل، وبعد كده يشتغل عادي والنت مقطوع.</p></details><details><summary>بياناتي بتروح فين؟</summary><p>على موبايلك بس. مفيش سيرفر ولا حساب، ومحدش يقدر يشوف مواعيد عملائك.</p></details><details><summary>لو غيّرت الموبايل؟</summary><p>من «الإعدادات ← نزّل نسخة احتياطية» بتطلع ملف فيه كل حاجة. تفتح البرنامج على الموبايل الجديد وترجّعه بالملف.</p></details><details><summary>ينفع لإيه؟</summary><p>عيادة، صالون حلاقة، مركز تجميل، عيادة أسنان، مركز صيانة، مدرس خصوصي، أي مكان بيستقبل عميل في ميعاد.</p></details><details><summary>أقدر أظبط مواعيد العمل؟</summary><p>أيوه. من الإعدادات تحدد من كام لـ كام، وكل كام دقيقة ميعاد، والبرنامج يبني الأوقات على الأساس ده.</p></details><details><summary>الكود بيشتغل على كام موبايل؟</summary><p>جهاز واحد. لو غيّرت الموبايل كلمنا على الواتساب ونظبطها.</p></details></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="color:#fff;font-size:16px">مواعيدي</b> — دفتر مواعيد العيادة والصالون<br>
+    واتساب: <a href="https://wa.me/201552488196" dir="ltr">01552488196</a> · فودافون كاش: <span dir="ltr">01060106203</span><br>
+    <a href="app.html">افتح البرنامج</a> · <a href="https://storysaqr-cmd.github.io/matjar/">باقي برامجنا وخدماتنا</a> · <a href="https://storysaqr-cmd.github.io/warsha/">برنامج تاني من عندنا</a>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/201552488196">واتساب</a>
 </body>
 </html>
