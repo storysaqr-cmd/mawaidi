@@ -1,13 +1,21 @@
 {
-  "name": "مواعيدي — حجز المواعيد",
-  "short_name": "مواعيدي",
-  "description": "برنامج عربي لحجز المواعيد: خدمات ومدد ومواعيد عمل، ومواعيد متاحة تلقائيًا، يشتغل من المتصفح وبدون إنترنت.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f6f8",
-  "theme_color": "#0f766e",
-  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+ "name": "مواعيدي — حجز مواعيد العيادة أو الصالون",
+ "short_name": "مواعيدي",
+ "description": "دفتر مواعيد: حجز، منع تزاحم، تذكير واتساب، وصل موعد، وتقرير. شغال من غير نت.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./app.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eef4f1",
+ "theme_color": "#0d6b4f",
+ "icons": [
+  {
+   "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d6b4f'/><text x='32' y='43' font-size='32' text-anchor='middle' fill='white' font-family='Arial'>📅</text></svg>",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
 }
